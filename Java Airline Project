@@ -1,0 +1,156 @@
+package airline_project;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.StringTokenizer;
+import javax.swing.JOptionPane;
+
+public class airline_project {
+
+    public static void main(String[] args) {
+        // initializing arrays for information storage, as well as the count
+        int count = -1;
+        double[] flightNumber = new double[100];
+        String[] originalCity = new String[100];
+        String[] destinationCity = new String[100];
+        String[] flightDate = new String[100];
+        String[] flightTime = new String[100];
+        double[] numOfCoachSeats = new double[100];
+        double[] costOfCoachSeats = new double[100];
+        double numOfFCSeats[] = new double[100];
+        double additionalCostofFCSeats[] = new double[100];
+
+        // reading the file data
+        count = start_program(count, flightNumber, originalCity, destinationCity, flightDate,
+                flightTime, numOfCoachSeats, costOfCoachSeats, numOfFCSeats,
+                additionalCostofFCSeats);
+
+        int selection;
+        selection = Menu();
+
+        while (selection != 6) {
+            if (selection == 1) {
+                print_all_info(count, flightNumber, originalCity, destinationCity, flightDate,
+                        flightTime, numOfCoachSeats, costOfCoachSeats, numOfFCSeats,
+                        additionalCostofFCSeats);
+            } else if (selection == 2) {
+                print_specific_flight_info(count, flightNumber, originalCity, destinationCity,
+                        flightDate, flightTime, numOfCoachSeats, costOfCoachSeats, numOfFCSeats,
+                        additionalCostofFCSeats);
+            } else if (selection == 3) {
+                print_destination(count, flightNumber, originalCity, destinationCity, flightDate,
+                        flightTime, numOfCoachSeats, costOfCoachSeats, numOfFCSeats,
+                        additionalCostofFCSeats);
+            } else if (selection == 4) {
+                print_total_seats(count, flightNumber, originalCity, destinationCity,
+                        flightDate, flightTime, numOfCoachSeats, costOfCoachSeats, numOfFCSeats,
+                        additionalCostofFCSeats);
+            } else if (selection == 5) {
+                print_seat_value(count, flightNumber, originalCity, destinationCity,
+                        flightDate, flightTime, numOfCoachSeats, costOfCoachSeats, numOfFCSeats,
+                        additionalCostofFCSeats);
+            }
+            selection = Menu();
+        } //end of while loop
+        System.exit(0);
+    }
+
+    //******************************************************************************
+    // logic behind opening the file and data reading
+    public static int start_program(int count, double[] flightNumber, String[] originalCity,
+            String[] destinationCity, String[] flightDate, String[] flightTime, double[] numOfCoachSeats,
+            double[] costOfCoachSeats, double[] numOfFCSeats, double[] additionalCostofFCSeats) {
+        String newLine;
+        try {
+            BufferedReader flightFile = new BufferedReader(new FileReader("flights.txt"));
+            while ((newLine = flightFile.readLine()) != null) {
+                StringTokenizer delimiter = new StringTokenizer(newLine, "#"); // organizing file data
+                count = count + 1;
+                flightNumber[count] = Double.parseDouble(delimiter.nextToken());
+                originalCity[count] = delimiter.nextToken();
+                destinationCity[count] = delimiter.nextToken();
+                flightDate[count] = delimiter.nextToken();
+                flightTime[count] = delimiter.nextToken();
+                numOfCoachSeats[count] = Double.parseDouble(delimiter.nextToken());
+                costOfCoachSeats[count] = Double.parseDouble(delimiter.nextToken());
+                numOfFCSeats[count] = Double.parseDouble(delimiter.nextToken());
+                additionalCostofFCSeats[count] = Double.parseDouble(delimiter.nextToken());
+            }
+            flightFile.close();
+        } catch (IOException error) {
+            System.out.println("Error reading the file: " + error);
+        }
+        return count;
+    }
+
+    //****************************************************************************** public static int Menu() {
+        int selection;
+        String value;
+        String words = "Acme Airlines" + "\n"
+                + "1. All flight Info" + "\n"
+                + "2. Specific Flight Info" + " \n"
+                + "3. Flights to specific Destination" + " \n"
+                + "4. Total Seats on Flights" + "\n"
+                + "5. Value of seats on all flights" + "\n"
+                + "6. Exit" + "\n"
+                + " Please make your selection ";
+        value = JOptionPane.showInputDialog(null, words, "Input Data", JOptionPane.QUESTION_MESSAGE);
+        selection = Integer.parseInt(value);
+        return selection;
+    }
+
+    public static void print_all_info(int count, double[] flightNumber, String[] originalCity,
+            String[] destinationCity, String[] flightDate, String[] flightTime, double[] numOfCoachSeats,
+            double[] costOfCoachSeats, double[] numOfFCSeats, double[] additionalCostofFCSeats) {
+        System.out.println("\n" + "ALL FLIGHT INFORMATION");
+        for (int i = 0; i <= count; i++) // iterating process
+        {
+            System.out.println(flightNumber[i] + " " + originalCity[i] + " " + destinationCity[i] + " "
+                    + flightDate[i] + " " + flightTime[i] + " " + numOfCoachSeats[i] + " " + costOfCoachSeats[i]
+                    + " " + numOfFCSeats[i] + " " + additionalCostofFCSeats[i]);
+        }
+    }
+
+    //****************************************************************************** public static void print_specific_flight_info(int count, double[] flightNumber, String[] originalCity,
+            String[] destinationCity, String[] flightDate, String[] flightTime, double[] numOfCoachSeats,
+            double[] costOfCoachSeats, double[] numOfFCSeats, double[] additionalCostofFCSeats) {
+        String value = JOptionPane.showInputDialog("Enter specific flight number: ");
+        int specificNum = Integer.parseInt(value);
+        for (int i = 0; i <= count; i++) {
+            if (flightNumber[i] == specificNum) {
+                System.out.println("Specific Flight: ");
+                System.out.println(flightNumber[i] + " " + originalCity[i] + " " + destinationCity[i] + " "
+                        + flightDate[i] + " " + flightTime[i] + " " + numOfCoachSeats[i] + " " + costOfCoachSeats[i]
+                        + " " + numOfFCSeats[i] + " " + additionalCostofFCSeats[i]);
+            }
+        }
+    }
+
+    //****************************************************************************** public static void print_destination(int count, double[] flightNumber, String[] originalCity,
+            String[] destinationCity, String[] flightDate, String[] flightTime, double[] numOfCoachSeats,
+            double[] costOfCoachSeats, double[] numOfFCSeats, double[] additionalCostofFCSeats) {
+        String specificDestination = JOptionPane.showInputDialog("Enter specific city destination (Case-sensitive, use Capital): ");
+        System.out.println("\n" + "Flights to " + specificDestination);
+        for (int i = 0; i <= count; i++) {
+            if (destinationCity[i].equals(specificDestination)) {
+                System.out.println("Destination: ");
+                System.out.println(flightNumber[i] + " " + originalCity[i] + " " + destinationCity[i] + " "
+                        + flightDate[i] + " " + flightTime[i] + " " + numOfCoachSeats[i] + " " + costOfCoachSeats[i]
+                        + " " + numOfFCSeats[i] + " " + additionalCostofFCSeats[i]);
+            }
+        }
+    }
+
+    //****************************************************************************** public static void print_total_seats(int count, double[] flightNumber, String[] originalCity,
+            String[] destinationCity, String[] flightDate, String[] flightTime, double[] numOfCoachSeats,
+            double[] costOfCoachSeats, double[] numOfFCSeats, double[] additionalCostofFCSeats) {
+        // Implementation for option 4
+    }
+
+    public static void print_seat_value(int count, double[] flightNumber, String[] originalCity,
+            String[] destinationCity, String[] flightDate, String[] flightTime, double[] numOfCoachSeats,
+            double[] costOfCoachSeats, double[] numOfFCSeats, double[] additionalCostofFCSeats) {
+        // Implementation for option 5
+    }
+}
